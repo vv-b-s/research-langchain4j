@@ -1,4 +1,4 @@
-package com.vvbs.researcher.imgen;
+package com.vvbs.researcher.client;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.ws.rs.core.MultivaluedHashMap;

@@ -1,4 +1,4 @@
-package com.vvbs.researcher.imgen;
+package com.vvbs.researcher.client.infographics.dto;
 
 import java.util.List;
 

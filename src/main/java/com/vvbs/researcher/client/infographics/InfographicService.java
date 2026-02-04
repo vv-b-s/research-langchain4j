@@ -1,5 +1,6 @@
-package com.vvbs.researcher.imgen;
+package com.vvbs.researcher.client.infographics;
 
+import com.vvbs.researcher.client.infographics.dto.ImgenRequest;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
@@ -12,7 +13,10 @@ public class InfographicService {
 
     @Inject
     @RestClient
-    ImageClient imageClient;
+    ImgenClient imgenClient;
+
+    @ConfigProperty(name = "quarkus.rest-client.imgen-api.model")
+    String imgenModel;
 
     public String generateImage(String description, int limit) {
         if (limit > 0) {
@@ -21,7 +25,7 @@ public class InfographicService {
 
         try {
             String prompt = PROMPT_TEMPLATE.formatted(description);
-            var image = imageClient.generate(ImgenRequest.of(prompt))
+            var image = imgenClient.generate(imgenModel, ImgenRequest.of(prompt))
                     .getInlineImageData();
 
             return "data:%s;base64,%s".formatted(image.mimeType(), image.data());
