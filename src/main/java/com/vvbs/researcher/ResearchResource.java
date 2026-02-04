@@ -1,6 +1,6 @@
 package com.vvbs.researcher;
 
-import com.vvbs.researcher.ai.AgenticWorkflow;
+import com.vvbs.researcher.ai.ManualAgenticWorkflow;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -12,7 +12,7 @@ import jakarta.ws.rs.core.MediaType;
 public class ResearchResource {
 
     @Inject
-    AgenticWorkflow agenticWorkflow;
+    ManualAgenticWorkflow agenticWorkflow;
 
     @GET
     @Produces(MediaType.APPLICATION_JSON)

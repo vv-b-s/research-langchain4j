@@ -5,6 +5,8 @@ public final class AgentOutputKey {
     public static final String RESEARCH = "findings";
     public static final String SYNTHESIS = "report";
     public static final String INFOGRAPHIC = "infographic";
+    public static final String RESULT = "result";
 
-    private AgentOutputKey() {}
+    private AgentOutputKey() {
+    }
 }

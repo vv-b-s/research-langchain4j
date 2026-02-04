@@ -46,13 +46,14 @@ public class InteractionsService {
             lastTriggered.set(ZonedDateTime.now());
         }
 
-        String interactionId = "v1_ChdsYi1CYWFmUUhvN3duc0VQeUpfMndRZxIXbGItQmFhZlFIbzd3bnNFUHlKXzJ3UWc";
+        String interactionId = interactionsClient.sendRequest(interactionsRequest).id();
         interactionPoll.add(interactionId);
         InteractionsResponse interactionsResponse;
         try {
             while ((interactionsResponse = interactionsClient.pollInteractionResult(interactionId))
                     .status().equals(IN_PROGRESS.text())) {
-                Thread.sleep(60_000);
+                System.out.println("Waiting for deep research to complete");
+                Thread.sleep(30_000);
             }
         } catch (InterruptedException ie) {
             ie.printStackTrace();

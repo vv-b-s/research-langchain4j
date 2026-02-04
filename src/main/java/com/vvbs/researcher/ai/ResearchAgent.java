@@ -3,9 +3,12 @@ package com.vvbs.researcher.ai;
 import com.vvbs.researcher.client.interactions.InteractionsService;
 import com.vvbs.researcher.client.interactions.dto.InteractionsRequest;
 import dev.langchain4j.agentic.Agent;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.Dependent;
 import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
+@ApplicationScoped
 public class ResearchAgent {
 
     @Inject

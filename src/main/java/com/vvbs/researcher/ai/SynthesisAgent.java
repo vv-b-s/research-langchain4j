@@ -3,7 +3,10 @@ package com.vvbs.researcher.ai;
 import dev.langchain4j.agentic.Agent;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
+import jakarta.enterprise.context.Dependent;
 
+
+@Dependent
 public interface SynthesisAgent {
     @Agent(name = "Synthesizer",
             description = "Synthesizes research results",

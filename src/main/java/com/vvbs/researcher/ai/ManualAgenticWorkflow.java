@@ -1,29 +1,30 @@
 package com.vvbs.researcher.ai;
 
 import com.vvbs.researcher.ResearchResult;
-import dev.langchain4j.agentic.AgenticServices;
-import dev.langchain4j.model.chat.ChatModel;
-import io.quarkiverse.langchain4j.deployment.items.SelectedChatModelProviderBuildItem;
-import jakarta.annotation.PostConstruct;
-import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.Dependent;
+import jakarta.inject.Inject;
 
-@ApplicationScoped
+@Dependent
 public class ManualAgenticWorkflow {
 
-    private ChatModel chatModel;
+    @Inject
+    PlanningAgent planningAgent;
 
-    @PostConstruct
-    void init() {
-        chatModel =
-    }
+    @Inject
+    SynthesisAgent synthesisAgent;
+
+    @Inject
+    ResearchAgent researchAgent;
+
+    @Inject
+    ImgenAgent imgenAgent;
 
     public ResearchResult conductResearch(String topic) {
+        String plan = planningAgent.createPlan(topic);
+        String findings = researchAgent.conductResearch(plan);
+        String report = synthesisAgent.synthesizeReport(findings);
+        String infographic = imgenAgent.generateImage(report);
 
+        return new ResearchResult(plan, findings, report, infographic);
     }
-
-    private <T> T buildAiAgent(Class<T> agentType) {
-
-        return AgenticServices
-    }
-
 }

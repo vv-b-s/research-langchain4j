@@ -2,8 +2,10 @@ package com.vvbs.researcher.ai;
 
 import com.vvbs.researcher.client.infographics.InfographicService;
 import dev.langchain4j.agentic.Agent;
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
+@ApplicationScoped
 public class ImgenAgent {
     private static final int CONTEXT_LIMIT = 400;
 
